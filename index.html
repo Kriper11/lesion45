@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matnni ovozga aylantirish</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="card" aria-labelledby="app-title">
+      <header class="header">
+        <div class="badge">Web Speech API</div>
+        <h1 id="app-title">Matnni ovozga aylantirish</h1>
+        <p class="subtitle">
+          Istalgan matnni kiriting, ovozni tanlang va &ldquo;Gapir&rdquo; tugmasini bosing.
+        </p>
+      </header>
+
+      <div id="status-message" class="status" role="status" aria-live="polite" hidden></div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="text-input">Matn</label>
+          <span id="char-count" class="meta">0 ta belgi</span>
+        </div>
+        <textarea
+          id="text-input"
+          rows="5"
+          placeholder="Bu yerga o'qish uchun matn kiriting..."
+        >Assalomu alaykum! Bu matnni ovozga aylantirish demo loyihasi.</textarea>
+      </div>
+
+      <div class="field">
+        <label for="voice-select">Ovoz</label>
+        <div class="select-wrapper">
+          <select id="voice-select" aria-label="Ovozni tanlang">
+            <option value="">Ovozlar yuklanmoqda...</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="controls-grid">
+        <div class="field">
+          <div class="field-header">
+            <label for="rate-input">Tezlik</label>
+            <span id="rate-value" class="meta">1.0x</span>
+          </div>
+          <input
+            id="rate-input"
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value="1"
+          />
+        </div>
+
+        <div class="field">
+          <div class="field-header">
+            <label for="pitch-input">Ovoz balandligi (ohang)</label>
+            <span id="pitch-value" class="meta">1.0</span>
+          </div>
+          <input
+            id="pitch-input"
+            type="range"
+            min="0.5"
+            max="2"
+            step="0.1"
+            value="1"
+          />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button id="speak-btn" type="button" class="btn btn-primary">
+          <span class="btn-icon" aria-hidden="true">🔊</span>
+          <span>Gapir</span>
+        </button>
+        <button id="stop-btn" type="button" class="btn btn-secondary">
+          To'xtatish
+        </button>
+      </div>
+    </section>
+  </main>
+
+  <script src="main.js"></script>
+</body>
+</html>
